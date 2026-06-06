@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediSync - Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0A2A5E 0%, #1756B6 70%, #FF6B35 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .btn-custom {
+            background-color: #FF6B35;
+            color: white;
+            font-weight: bold;
+            border: none;
+        }
+        .btn-custom:hover {
+            background-color: #E55A28;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card card-custom p-5 my-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold" style="color: #0A2A5E;">Create an Account</h2>
+                    <p class="text-muted">Join MediSync to manage your healthcare</p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" action="{% url 'register' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Full Name</label>
+                        <input type="text" name="first_name" class="form-control border-primary" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Username</label>
+                        <input type="text" name="username" class="form-control border-primary" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Phone Number</label>
+                            <input type="text" name="phone" class="form-control border-primary" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Blood Group</label>
+                            <select name="blood_group" class="form-select border-primary" required>
+                                <option value="">Select...</option>
+                                <option value="A+">A+</option> <option value="A-">A-</option>
+                                <option value="B+">B+</option> <option value="B-">B-</option>
+                                <option value="O+">O+</option> <option value="O-">O-</option>
+                                <option value="AB+">AB+</option> <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control border-primary" required>
+                    </div>
+                    <button type="submit" class="btn btn-custom w-100 rounded-pill py-2">Register Now</button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p>Already have an account? <a href="{% url 'login' %}" style="color: #FF6B35; text-decoration: none; font-weight: bold;">Log In Here</a></p>
+                    <a href="{% url 'home' %}" class="text-muted text-decoration-none small">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
