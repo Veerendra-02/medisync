@@ -28,5 +28,34 @@ MediSync is a secure, dynamic web application designed to streamline hospital ap
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/Veerendra-02/medisync.git](https://github.com/Veerendra-02/medisync.git)
+   git clone https://github.com/Veerendra-02/medisync.git
+2. **Enter to folder:**
+   ```bash
    cd medisync
+3. **Create and activate virtual environment:**
+   ```bash
+   # Create the environment
+   python -m venv venv
+
+   # Activate on windows:
+   venv\Scripts\Activate
+
+   # Activate on macOS/Linux:
+   source venv\bin\activate
+4. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+5. **Run database migrations:**
+   ```bash
+   python manage.py migrate
+6. **Start the local development server:**
+   ```bash
+   python manage.py runserver
+## 📬 Let's Connect
+If you are a recruiter, hiring manager, or fellow developer, I would love to connect!
+* **LinkedIn:** www.linkedin.com/in/boya-veerendra-ba707727b
+* **Email:** boyaveerendra02@gmail.com
+* **GitHub:** [@Veerendra-02](https://github.com/Veerendra-02)
+
+## 📄 License
+This project is open-source and available under the [MIT License](https://opensource.org/licenses/MIT).
